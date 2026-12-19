@@ -1,0 +1,58 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
+
+        if not len(preorder):
+            return None
+
+        self.preIdx = 0
+
+        hm = {}
+
+        # load inorder list as keys with idx being the val
+        for i,num in enumerate(inorder):
+            hm[num] = i
+        
+        preLen = hm[preorder[0]]
+
+        def dfs(l, r):
+            if l > r:
+                return None
+            
+            root = TreeNode(preorder[self.preIdx])
+            mid = hm[preorder[self.preIdx]]
+            self.preIdx += 1
+            root.left = dfs(l, mid - 1)
+            root.right = dfs(mid + 1, r)
+            return root
+
+        return dfs(0, len(preorder) - 1)
+
+
+def findPrecedingLenBinary(arr: List[int], target: int) -> int:
+
+    if not len(arr):
+        return 0
+    
+    l = 0
+    r = len(arr) - 1
+    m = (l + r) // 2
+
+    while arr[m] != target:
+
+        if arr[m] < target:
+            l = m + 1
+        
+        else:
+            r = m - 1
+
+        m = (l + r) // 2
+
+
+    return m
